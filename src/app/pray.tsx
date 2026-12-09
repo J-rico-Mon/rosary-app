@@ -6,13 +6,22 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { BeadRow } from '@/components/bead-row';
 import { Button } from '@/components/button';
+import { RosaryStrand, STRAND_THICKNESS } from '@/components/rosary-strand';
 import { fill, getContentPack } from '@/content';
 import { MYSTERY_SETS, type MysterySetId } from '@/content/types';
 import { Fonts, MaxContentWidth, Spacing } from '@/constants/theme';
-import { finishSession, getSession, saveProgress, startSession, type Session } from '@/db/database';
-import { buildRosary, clampStep, type Step } from '@/engine/rosary';
+import {
+  DEFAULT_SETTINGS,
+  finishSession,
+  getSession,
+  loadSettings,
+  saveProgress,
+  startSession,
+  type Session,
+  type Settings,
+} from '@/db/database';
+import { beadPosition, buildRosary, clampStep, type Step } from '@/engine/rosary';
 import { useTheme } from '@/hooks/use-theme';
 
 const pack = getContentPack('en');
@@ -31,6 +40,7 @@ export default function PrayScreen() {
   const [session, setSession] = useState<Session | null>(null);
   const [index, setIndex] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
 
   // Load the session to resume, or start a new one.
@@ -48,6 +58,10 @@ export default function PrayScreen() {
     };
   }, [db, params.session, params.set]);
 
+  useEffect(() => {
+    loadSettings(db).then(setSettings).catch(() => {});
+  }, [db]);
+
   const steps = useMemo(() => (session ? buildRosary(session.mystery_set) : []), [session]);
 
   if (!session || steps.length === 0) {
@@ -61,6 +75,7 @@ export default function PrayScreen() {
   const set = pack.mysteries[session.mystery_set];
   const step = steps[index];
   const isLast = index === steps.length - 1;
+  const beads = beadPosition(step);
 
   const goTo = (next: number) => {
     setIndex(next);
@@ -112,11 +127,27 @@ export default function PrayScreen() {
         />
       </View>
 
-      <ScrollView ref={scrollRef} style={styles.flex} contentContainerStyle={styles.scroll}>
-        <View style={styles.content}>
-          <StepView step={step} />
+      {settings.beadPosition === 'top' ? (
+        <>
+          <View style={[styles.strandTop, styles.content]}>
+            {beads ? <RosaryStrand position={beads} orientation="horizontal" /> : null}
+          </View>
+          <ScrollView ref={scrollRef} style={styles.flex} contentContainerStyle={styles.scroll}>
+            <View style={styles.content}>
+              <StepView step={step} />
+            </View>
+          </ScrollView>
+        </>
+      ) : (
+        <View style={[styles.flex, styles.row, styles.content]}>
+          <View style={styles.strandLeft}>
+            {beads ? <RosaryStrand position={beads} orientation="vertical" /> : null}
+          </View>
+          <ScrollView ref={scrollRef} style={styles.flex} contentContainerStyle={styles.scrollBeside}>
+            <StepView step={step} />
+          </ScrollView>
         </View>
-      </ScrollView>
+      )}
 
       <View style={[styles.bottom, styles.content]}>
         <Button label={ui.back} variant="secondary" onPress={onBack} disabled={index === 0} style={styles.back} />
@@ -167,7 +198,6 @@ function StepView({ step }: { step: Step }) {
 
   return (
     <View style={styles.stepGap}>
-      {beads ? <BeadRow count={beads.count} current={beads.current} /> : <View style={styles.beadSpacer} />}
       {eyebrow ? <Text style={[styles.eyebrow, { color: c.textSecondary }]}>{eyebrow}</Text> : null}
       <Text style={[styles.title, { color: c.text }]}>
         {prayer.title}
@@ -201,9 +231,12 @@ const styles = StyleSheet.create({
   count: { fontSize: 15, width: 40, textAlign: 'right', fontVariant: ['tabular-nums'] },
   track: { height: 3, borderRadius: 2, overflow: 'hidden', width: 'auto', marginHorizontal: Spacing.four },
   fill: { height: 3 },
-  scroll: { flexGrow: 1, padding: Spacing.four, paddingTop: Spacing.five },
+  scroll: { flexGrow: 1, padding: Spacing.four, paddingTop: Spacing.three },
+  scrollBeside: { flexGrow: 1, paddingRight: Spacing.four, paddingLeft: Spacing.two, paddingVertical: Spacing.four },
+  row: { flexDirection: 'row' },
+  strandTop: { height: STRAND_THICKNESS, alignItems: 'center', justifyContent: 'center', marginTop: Spacing.four },
+  strandLeft: { width: STRAND_THICKNESS + Spacing.three, alignItems: 'flex-end', paddingTop: Spacing.four },
   stepGap: { gap: Spacing.three },
-  beadSpacer: { height: 36 },
   eyebrow: { fontSize: 13, letterSpacing: 0.6, textTransform: 'uppercase' },
   title: { fontSize: 28, fontFamily: Fonts.serif },
   titleCount: { fontSize: 17, fontFamily: Fonts.sans },

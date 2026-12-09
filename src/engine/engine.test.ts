@@ -7,7 +7,7 @@ import { getContentPack } from '../content';
 import { MYSTERY_SETS } from '../content/types';
 import { ashWednesday, baptismOfTheLord, easterSunday, firstSundayOfAdvent, seasonOf } from './liturgical';
 import { mysteriesForDate } from './mysteries';
-import { buildRosary, clampStep } from './rosary';
+import { beadPosition, buildRosary, clampStep } from './rosary';
 
 const ymd = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -112,4 +112,27 @@ test('English content pack has every prayer and 5 complete mysteries per set', (
       assert.ok(m.title && m.fruit && m.scripture.ref && m.scripture.text && m.reflection, m.title);
     }
   }
+});
+test('bead positions follow the physical rosary', () => {
+  const steps = buildRosary('joyful');
+  const at = (i: number) => {
+    const p = beadPosition(steps[i]);
+    return p ? { strand: p.strand, current: p.current, prayed: p.prayed, decade: p.decade } : null;
+  };
+  assert.deepEqual(at(0), { strand: 'intro', current: 0, prayed: 0, decade: undefined }); // Sign of the Cross: crucifix
+  assert.deepEqual(at(1), { strand: 'intro', current: 0, prayed: 0, decade: undefined }); // Creed: crucifix
+  assert.deepEqual(at(2), { strand: 'intro', current: 1, prayed: 1, decade: undefined }); // Our Father bead
+  assert.deepEqual(at(3), { strand: 'intro', current: 2, prayed: 2, decade: undefined }); // 1st Hail Mary
+  assert.deepEqual(at(5), { strand: 'intro', current: 4, prayed: 4, decade: undefined }); // 3rd Hail Mary
+  assert.deepEqual(at(6), { strand: 'intro', current: -1, prayed: 5, decade: undefined }); // Glory Be
+  assert.deepEqual(at(7), { strand: 'decade', current: -1, prayed: 0, decade: 0 }); // mystery
+  assert.deepEqual(at(8), { strand: 'decade', current: 0, prayed: 0, decade: 0 }); // Our Father bead
+  assert.deepEqual(at(18), { strand: 'decade', current: 10, prayed: 10, decade: 0 }); // 10th Hail Mary
+  assert.deepEqual(at(19), { strand: 'decade', current: -1, prayed: 11, decade: 0 }); // Glory Be
+  assert.deepEqual(at(steps.length - 2), { strand: 'intro', current: 5, prayed: 5, decade: undefined }); // Hail Holy Queen
+  assert.deepEqual(at(steps.length - 1), { strand: 'intro', current: 5, prayed: 5, decade: undefined }); // closing
+});
+
+test('every step has a place on the rosary', () => {
+  for (const step of buildRosary('glorious')) assert.ok(beadPosition(step), JSON.stringify(step));
 });
