@@ -22,6 +22,7 @@ export default function RootLayout() {
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
           <Stack.Screen name="index" />
           <Stack.Screen name="pray" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="settings" />
         </Stack>
       </ThemeProvider>
     </SQLiteProvider>

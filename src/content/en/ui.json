@@ -18,8 +18,38 @@
   "ofThree": "{n} of 3",
   "fruit": "Fruit",
   "seasonNote": "Sunday in {season}",
-  "ordinals": ["First", "Second", "Third", "Fourth", "Fifth"],
-  "introIntentions": ["For an increase of faith", "For an increase of hope", "For an increase of charity"],
-  "seasons": { "advent": "Advent", "christmas": "Christmas", "lent": "Lent" },
-  "weekdays": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+  "ordinals": [
+    "First",
+    "Second",
+    "Third",
+    "Fourth",
+    "Fifth"
+  ],
+  "introIntentions": [
+    "For an increase of faith",
+    "For an increase of hope",
+    "For an increase of charity"
+  ],
+  "seasons": {
+    "advent": "Advent",
+    "christmas": "Christmas",
+    "lent": "Lent"
+  },
+  "weekdays": [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ],
+  "settings": "Settings",
+  "beadPosition": "Bead position",
+  "beadPositionHint": "Where the rosary beads appear while you pray.",
+  "beadTop": "Top",
+  "beadTopHint": "Beads run across the top, above the prayer",
+  "beadLeft": "Left side",
+  "beadLeftHint": "Beads run down the left, beside the prayer",
+  "close": "Close"
 }

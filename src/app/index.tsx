@@ -53,7 +53,16 @@ export default function HomeScreen() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.content}>
-          <Text style={[styles.date, { color: c.textSecondary }]}>{dateLabel}</Text>
+          <View style={styles.header}>
+            <Text style={[styles.date, { color: c.textSecondary }]}>{dateLabel}</Text>
+            <Pressable
+              onPress={() => router.push('/settings')}
+              accessibilityRole="button"
+              accessibilityLabel={ui.settings}
+              hitSlop={12}>
+              <Text style={[styles.settingsLink, { color: c.accent }]}>{ui.settings}</Text>
+            </Pressable>
+          </View>
           <Text style={[styles.appName, { color: c.text }]}>{ui.appName}</Text>
 
           {unfinished && (
@@ -116,7 +125,9 @@ const styles = StyleSheet.create({
   safe: { flex: 1 },
   scroll: { flexGrow: 1, alignItems: 'center', padding: Spacing.four },
   content: { width: '100%', maxWidth: MaxContentWidth, gap: Spacing.four },
-  date: { fontSize: 15, marginTop: Spacing.two },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: Spacing.two },
+  date: { fontSize: 15 },
+  settingsLink: { fontSize: 15, fontWeight: '600' },
   appName: { fontSize: 34, fontFamily: Fonts.serif, marginTop: -Spacing.three },
   card: { borderRadius: 18, padding: Spacing.four, gap: Spacing.two },
   cardLabel: { fontSize: 13, letterSpacing: 0.6, textTransform: 'uppercase' },

@@ -68,3 +68,54 @@ export function clampStep(index: number, steps: Step[]): number {
   if (!Number.isFinite(index) || index < 0) return 0;
   return Math.min(Math.floor(index), steps.length - 1);
 }
+
+/** One piece of the physical rosary, in the order you pray it. */
+export type RosaryPiece = 'crucifix' | 'ourFather' | 'hailMary' | 'centerpiece';
+
+/**
+ * Where a step sits on the physical rosary, for drawing it.
+ * The introduction strand runs crucifix, Our Father bead, 3 Hail Mary beads, centerpiece.
+ * Each decade strand is an Our Father bead and 10 Hail Mary beads.
+ * `current`: index of the piece being prayed, or -1 between pieces.
+ * `prayed`: how many pieces from the start are already prayed.
+ */
+export type BeadPosition = {
+  strand: 'intro' | 'decade';
+  pieces: RosaryPiece[];
+  current: number;
+  prayed: number;
+  decade?: number;
+};
+
+export const INTRO_PIECES: RosaryPiece[] = ['crucifix', 'ourFather', 'hailMary', 'hailMary', 'hailMary', 'centerpiece'];
+export const DECADE_PIECES: RosaryPiece[] = ['ourFather', ...Array<RosaryPiece>(10).fill('hailMary')];
+
+const CENTERPIECE = INTRO_PIECES.length - 1;
+
+function intro(current: number, prayed: number): BeadPosition {
+  return { strand: 'intro', pieces: INTRO_PIECES, current, prayed };
+}
+
+function decadeAt(decade: number | undefined, current: number, prayed: number): BeadPosition {
+  return { strand: 'decade', pieces: DECADE_PIECES, current, prayed, decade };
+}
+
+export function beadPosition(step: Step): BeadPosition | null {
+  if (step.kind === 'mystery') return decadeAt(step.decade, -1, 0);
+
+  switch (step.section) {
+    case 'opening':
+      // Sign of the Cross and Creed on the crucifix, then the first Our Father bead.
+      return step.prayer === 'ourFather' ? intro(1, 1) : intro(0, 0);
+    case 'intro':
+      // Hail Mary beads 1-3 are pieces 2-4; the Glory Be comes after them, before the centerpiece.
+      return step.prayer === 'hailMary' ? intro(1 + (step.bead ?? 1), 1 + (step.bead ?? 1)) : intro(-1, CENTERPIECE);
+    case 'decade':
+      if (step.prayer === 'ourFather') return decadeAt(step.decade, 0, 0);
+      if (step.prayer === 'hailMary') return decadeAt(step.decade, step.bead ?? 1, step.bead ?? 1);
+      return decadeAt(step.decade, -1, DECADE_PIECES.length);
+    case 'closing':
+      // The loop ends back at the centerpiece.
+      return intro(CENTERPIECE, CENTERPIECE);
+  }
+}

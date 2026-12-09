@@ -110,3 +110,33 @@ export async function finishSession(db: SQLiteDatabase, id: string, step: number
 export async function discardSession(db: SQLiteDatabase, id: string): Promise<void> {
   await db.runAsync('UPDATE sessions SET deleted = 1, updated_at = ? WHERE id = ?', now(), id);
 }
+
+// ---- Settings (key/value) ----
+
+export type Settings = {
+  beadPosition: 'top' | 'left';
+};
+
+export const DEFAULT_SETTINGS: Settings = { beadPosition: 'top' };
+
+export async function loadSettings(db: SQLiteDatabase): Promise<Settings> {
+  const rows = await db.getAllAsync<{ key: string; value: string }>('SELECT key, value FROM settings');
+  const stored = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+  return {
+    beadPosition: stored.beadPosition === 'left' ? 'left' : DEFAULT_SETTINGS.beadPosition,
+  };
+}
+
+export async function saveSetting<K extends keyof Settings>(
+  db: SQLiteDatabase,
+  key: K,
+  value: Settings[K],
+): Promise<void> {
+  await db.runAsync(
+    `INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
+    key,
+    String(value),
+    now(),
+  );
+}

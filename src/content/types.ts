@@ -47,6 +47,14 @@ export type UiStrings = {
   introIntentions: string[];
   seasons: { advent: string; christmas: string; lent: string };
   weekdays: string[];
+  settings: string;
+  beadPosition: string;
+  beadPositionHint: string;
+  beadTop: string;
+  beadTopHint: string;
+  beadLeft: string;
+  beadLeftHint: string;
+  close: string;
 };
 
 /** Everything one language needs. Adding a language = adding a folder with these files. */
