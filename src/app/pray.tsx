@@ -112,14 +112,11 @@ export default function PrayScreen() {
         />
       </View>
 
-      {/* Tap the text to move on, like sliding to the next bead. */}
-      <Pressable style={styles.flex} onPress={onNext} accessibilityHint="Moves to the next prayer">
-        <ScrollView ref={scrollRef} contentContainerStyle={styles.scroll}>
-          <View style={styles.content}>
-            <StepView step={step} />
-          </View>
-        </ScrollView>
-      </Pressable>
+      <ScrollView ref={scrollRef} style={styles.flex} contentContainerStyle={styles.scroll}>
+        <View style={styles.content}>
+          <StepView step={step} />
+        </View>
+      </ScrollView>
 
       <View style={[styles.bottom, styles.content]}>
         <Button label={ui.back} variant="secondary" onPress={onBack} disabled={index === 0} style={styles.back} />
@@ -206,7 +203,7 @@ const styles = StyleSheet.create({
   fill: { height: 3 },
   scroll: { flexGrow: 1, padding: Spacing.four, paddingTop: Spacing.five },
   stepGap: { gap: Spacing.three },
-  beadSpacer: { height: 24 },
+  beadSpacer: { height: 36 },
   eyebrow: { fontSize: 13, letterSpacing: 0.6, textTransform: 'uppercase' },
   title: { fontSize: 28, fontFamily: Fonts.serif },
   titleCount: { fontSize: 17, fontFamily: Fonts.sans },

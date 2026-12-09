@@ -19,7 +19,7 @@ export function BeadRow({ count, current }: { count: number; current: number }) 
               {
                 backgroundColor: done || active ? c.accent : c.beadEmpty,
                 opacity: done ? 0.45 : 1,
-                transform: [{ scale: active ? 1.35 : 1 }],
+                transform: [{ scale: active ? 1.3 : 1 }],
               },
             ]}
           />
@@ -30,6 +30,6 @@ export function BeadRow({ count, current }: { count: number; current: number }) 
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 10, height: 24 },
-  bead: { width: 10, height: 10, borderRadius: 5 },
+  row: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 12, height: 36 },
+  bead: { width: 18, height: 18, borderRadius: 9 },
 });
