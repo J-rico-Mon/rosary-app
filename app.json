@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Rosary App",
+    "slug": "rosary-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "rosaryapp",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FAF8F4"
+        }
+      ],
+      "expo-sqlite"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
