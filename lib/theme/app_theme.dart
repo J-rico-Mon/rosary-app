@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Colors from the Rosary App design (light theme).
 abstract final class AppColors {
@@ -27,7 +26,11 @@ abstract final class AppColors {
 
 /// Type scale from the design: Cormorant Garamond for headings and prayers,
 /// DM Sans for everything else.
+/// Both fonts are bundled in assets/fonts, so the app looks right offline from the first launch.
 abstract final class AppText {
+  static const serifFamily = 'CormorantGaramond';
+  static const sansFamily = 'DMSans';
+
   static TextStyle serif(
     double size, {
     double? lineHeight,
@@ -35,7 +38,8 @@ abstract final class AppText {
     Color color = AppColors.ink,
     bool italic = false,
   }) =>
-      GoogleFonts.cormorantGaramond(
+      TextStyle(
+        fontFamily: serifFamily,
         fontSize: size,
         height: lineHeight == null ? null : lineHeight / size,
         fontWeight: weight,
@@ -50,7 +54,8 @@ abstract final class AppText {
     Color color = AppColors.ink,
     double? letterSpacing,
   }) =>
-      GoogleFonts.dmSans(
+      TextStyle(
+        fontFamily: sansFamily,
         fontSize: size,
         height: lineHeight == null ? null : lineHeight / size,
         fontWeight: weight,
@@ -83,7 +88,8 @@ ThemeData buildTheme() {
       primary: AppColors.primary,
       surface: AppColors.surface,
     ),
-    textTheme: GoogleFonts.dmSansTextTheme(base.textTheme).apply(
+    textTheme: base.textTheme.apply(
+      fontFamily: AppText.sansFamily,
       bodyColor: AppColors.ink,
       displayColor: AppColors.ink,
     ),

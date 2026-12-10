@@ -49,7 +49,8 @@ lib/
   widgets/            Buttons, rows, rosary icon, bead strand, week dots
   screens/            Home, Mysteries, Prayer session, Complete, Prayers, Me
 assets/content/
-  en/                 prayers.json, mysteries.json, ui.json
+  en/, fil/           prayers.json, mysteries.json, ui.json
+assets/fonts/         Cormorant Garamond and DM Sans, with their licenses
 test/                 Engine and content tests
 ```
 
@@ -75,4 +76,4 @@ Copy `assets/content/en/` to a new folder, translate the three files, add the fo
 
 ## Fonts
 
-Cormorant Garamond and DM Sans load through `google_fonts`, which downloads them on first launch and caches them. Before release, bundle the font files in `assets/fonts/` so the app looks right offline from the first run.
+Cormorant Garamond and DM Sans are bundled in `assets/fonts/` (weights 400 to 700, with italics), so the app shows the right type offline from the first launch. Both fonts are under the SIL Open Font License; the license texts are in `assets/fonts/`.
