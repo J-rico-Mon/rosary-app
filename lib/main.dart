@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/home_screen.dart';
@@ -11,18 +12,72 @@ import 'widgets/common.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final state = await AppState.load();
-  runApp(AppScope(notifier: state, child: const RosaryApp()));
+  runApp(AppScope(notifier: state, child: RosaryApp(state: state)));
 }
 
-class RosaryApp extends StatelessWidget {
-  const RosaryApp({super.key});
+class RosaryApp extends StatefulWidget {
+  const RosaryApp({super.key, required this.state});
+
+  final AppState state;
+
+  @override
+  State<RosaryApp> createState() => _RosaryAppState();
+}
+
+/// Picks light or dark colors from the setting (or the phone, on Automatic)
+/// and repaints every screen when they change, without losing your place.
+class _RosaryAppState extends State<RosaryApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    AppColors.current = _palette();
+    WidgetsBinding.instance.addObserver(this);
+    widget.state.addListener(_update);
+  }
+
+  @override
+  void dispose() {
+    widget.state.removeListener(_update);
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangePlatformBrightness() => _update();
+
+  Palette _palette() {
+    final mode = widget.state.themeMode;
+    final phoneIsDark =
+        WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark;
+    final dark = mode == 'dark' || (mode == 'system' && phoneIsDark);
+    return dark ? Palette.dark : Palette.light;
+  }
+
+  void _update() {
+    final palette = _palette();
+    if (identical(palette, AppColors.current)) return;
+    AppColors.current = palette;
+    setState(() {});
+    // Widgets read AppColors directly, so ask every one of them to build again.
+    void rebuild(Element element) {
+      element.markNeedsBuild();
+      element.visitChildren(rebuild);
+    }
+
+    (context as Element).visitChildren(rebuild);
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Rosary App',
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(),
+      theme: buildTheme(AppColors.current),
+      themeAnimationDuration: Duration.zero,
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: AppColors.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+        child: child ?? const SizedBox.shrink(),
+      ),
       home: const MainShell(),
     );
   }
@@ -76,7 +131,7 @@ class _TabBar extends StatelessWidget {
         };
 
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.surface,
         border: Border(top: BorderSide(color: AppColors.border)),
       ),
@@ -99,14 +154,14 @@ class _TabBar extends StatelessWidget {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            icon(i, i == index ? AppColors.primary : AppColors.inkSecondary),
+                            icon(i, i == index ? AppColors.primaryText : AppColors.inkSecondary),
                             const SizedBox(height: 4),
                             Text(
                               labels[i],
                               style: AppText.sans(
                                 11,
                                 weight: FontWeight.w500,
-                                color: i == index ? AppColors.primary : AppColors.inkSecondary,
+                                color: i == index ? AppColors.primaryText : AppColors.inkSecondary,
                               ),
                             ),
                           ],

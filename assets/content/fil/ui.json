@@ -132,7 +132,42 @@
   "hailMarys": "Aba Ginoo",
   "prayersTitle": "Mga Dasal",
   "meTitle": "Mga setting",
-  "comingNext": "Darating sa susunod na bersyon ang boses, paalala, pag-sign in at Premium.",
+  "comingNext": "Darating sa susunod na bersyon ang boses, pag-sign in at Premium.",
   "stepOf": "Hakbang {n} sa {total}",
-  "language": "Wika"
+  "language": "Wika",
+  "dailyReminder": "Paalala araw-araw",
+  "off": "Naka-off",
+  "reminderQuestion": "Kailan mo gustong magdasal?",
+  "reminderIntro": "Isang mahinahong paalala lang bawat araw. Wala nang iba.",
+  "reminderPickTime": "I-tap ang oras para pumili ng sarili mo",
+  "reminderSlots": [
+    "Umaga",
+    "Tanghali",
+    "Gabi",
+    "Bago matulog"
+  ],
+  "repeatOn": "Ulitin tuwing",
+  "everyDay": "Araw-araw",
+  "noDays": "Walang napiling araw",
+  "daysAWeek": "{n} araw bawat linggo",
+  "reminderTitle": "Oras na para magdasal",
+  "reminderBody": "{set} ngayong araw. Handa na ang iyong Rosaryo ngayong {period}.",
+  "reminderPeriods": {
+    "morning": "umaga",
+    "midday": "tanghali",
+    "afternoon": "hapon",
+    "evening": "gabi"
+  },
+  "reminderChannel": "Paalala araw-araw",
+  "remindMe": "Paalalahanan ako",
+  "notNow": "Hindi muna",
+  "reminderTurnOff": "I-off ang paalala",
+  "reminderSaved": "Nakatakda ang paalala sa {time}.",
+  "reminderDenied": "Naka-off ang notifications ng app na ito. I-on ito sa Settings ng iyong phone.",
+  "appearance": "Itsura",
+  "themeModes": [
+    "Awtomatiko",
+    "Maliwanag",
+    "Madilim"
+  ]
 }

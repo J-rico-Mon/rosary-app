@@ -65,7 +65,7 @@ class HomeScreen extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.local_fire_department_outlined,
+                      Icon(Icons.local_fire_department_outlined,
                           size: 18, color: AppColors.accentText),
                       const SizedBox(width: 6),
                       Text('$streak', style: AppText.label(color: AppColors.accentText)),
@@ -82,7 +82,7 @@ class HomeScreen extends StatelessWidget {
             color: AppColors.primary,
             child: Stack(
               children: [
-                const Positioned(
+                Positioned(
                   right: -26,
                   top: 40,
                   child: Opacity(
@@ -135,7 +135,7 @@ class HomeScreen extends StatelessWidget {
                 await app.abandon();
                 if (context.mounted) await openRosary(context, choice.set);
               },
-              child: Text(ui.s('startOver'), style: AppText.bodyStrong(color: AppColors.primary)),
+              child: Text(ui.s('startOver'), style: AppText.bodyStrong(color: AppColors.primaryText)),
             ),
           ),
         ],

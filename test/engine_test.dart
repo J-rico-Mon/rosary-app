@@ -6,6 +6,7 @@ import 'package:rosary_app/content/content.dart';
 import 'package:rosary_app/data/progress.dart';
 import 'package:rosary_app/engine/liturgical.dart';
 import 'package:rosary_app/engine/mysteries.dart';
+import 'package:rosary_app/engine/reminder_plan.dart';
 import 'package:rosary_app/engine/rosary.dart';
 
 String ymd(DateTime d) =>
@@ -161,6 +162,42 @@ void main() {
     expect(streakFrom({'2026-12-07', '2026-12-08'}, today), 0);
     expect(streakFrom({'2026-11-30', '2026-12-01'}, DateTime(2026, 12, 1)), 2);
     expect(streakFrom(<String>{}, today), 0);
+  });
+
+  test('reminders fall on the picked days, from now on', () {
+    // 2026-12-10 is a Thursday, 21:00.
+    final now = DateTime(2026, 12, 10, 21);
+    const everyDay = ReminderSettings(enabled: true, minutes: 20 * 60);
+    final times = reminderTimes(everyDay, now, horizonDays: 7);
+    expect(times.first, DateTime(2026, 12, 11, 20)); // today's 8 PM has passed
+    expect(times.length, 6);
+
+    final weekdaysOnly = everyDay.copyWith(days: [true, true, true, true, true, false, false]);
+    final weekdayTimes = reminderTimes(weekdaysOnly, now, horizonDays: 14);
+    expect(weekdayTimes.every((t) => t.weekday <= DateTime.friday), isTrue);
+    expect(weekdayTimes.first, DateTime(2026, 12, 11, 20));
+
+    expect(reminderTimes(everyDay.copyWith(enabled: false), now), isEmpty);
+    expect(reminderTimes(everyDay.copyWith(days: List.filled(7, false)), now), isEmpty);
+  });
+
+  test('reminder days survive saving as bits', () {
+    const days = [true, false, true, false, false, true, true];
+    const r = ReminderSettings(days: days);
+    expect(ReminderSettings.daysFromMask(r.dayMask), days);
+    expect(ReminderSettings.daysFromMask(0x7F), List.filled(7, true));
+  });
+
+  test('reminder times read like 8:00 PM', () {
+    expect(formatTime(20 * 60), '8:00 PM');
+    expect(formatTime(6 * 60), '6:00 AM');
+    expect(formatTime(0), '12:00 AM');
+    expect(formatTime(12 * 60 + 5), '12:05 PM');
+    expect(formatTime(21 * 60 + 30), '9:30 PM');
+    expect(periodOf(6 * 60), 'morning');
+    expect(periodOf(12 * 60), 'midday');
+    expect(periodOf(15 * 60), 'afternoon');
+    expect(periodOf(20 * 60), 'evening');
   });
 }
 

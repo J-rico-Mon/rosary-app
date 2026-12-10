@@ -132,7 +132,42 @@
   "hailMarys": "Hail Marys",
   "prayersTitle": "Prayers",
   "meTitle": "Settings",
-  "comingNext": "Voice, reminders, sign-in and Premium arrive in the next build.",
+  "comingNext": "Voice, sign-in and Premium arrive in a later build.",
   "stepOf": "Step {n} of {total}",
-  "language": "Language"
+  "language": "Language",
+  "dailyReminder": "Daily reminder",
+  "off": "Off",
+  "reminderQuestion": "When would you like to pray?",
+  "reminderIntro": "We'll send one gentle reminder a day. Nothing else.",
+  "reminderPickTime": "Tap the time to choose your own",
+  "reminderSlots": [
+    "Morning",
+    "Noon",
+    "Evening",
+    "Night"
+  ],
+  "repeatOn": "Repeat on",
+  "everyDay": "Every day",
+  "noDays": "No days picked",
+  "daysAWeek": "{n} days a week",
+  "reminderTitle": "Time to pray",
+  "reminderBody": "{set} today. Your {period} Rosary is ready when you are.",
+  "reminderPeriods": {
+    "morning": "morning",
+    "midday": "midday",
+    "afternoon": "afternoon",
+    "evening": "evening"
+  },
+  "reminderChannel": "Daily reminder",
+  "remindMe": "Remind me",
+  "notNow": "Not now",
+  "reminderTurnOff": "Turn off reminder",
+  "reminderSaved": "Reminder set for {time}.",
+  "reminderDenied": "Notifications are off for this app. Turn them on in your phone's Settings.",
+  "appearance": "Appearance",
+  "themeModes": [
+    "Automatic",
+    "Light",
+    "Dark"
+  ]
 }

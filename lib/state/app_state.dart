@@ -2,6 +2,9 @@ import 'package:flutter/widgets.dart';
 
 import '../content/content.dart';
 import '../data/progress.dart';
+import '../data/reminders.dart';
+import '../engine/mysteries.dart';
+import '../engine/reminder_plan.dart';
 import '../engine/rosary.dart';
 
 /// What finishing a rosary produced, for the Complete screen.
@@ -20,7 +23,10 @@ class AppState extends ChangeNotifier {
   static Future<AppState> load() async {
     final store = await ProgressStore.open();
     final content = await ContentPack.load(store.language ?? deviceLanguage());
-    return AppState._(content, store);
+    final state = AppState._(content, store);
+    // Top up the next 30 days of reminders; it must never stop the app from opening.
+    if (store.reminder.enabled) state._scheduleReminders();
+    return state;
   }
 
   /// Filipino if the phone is set to Filipino or Tagalog, otherwise English.
@@ -41,6 +47,57 @@ class AppState extends ChangeNotifier {
     content = await ContentPack.load(code);
     await store.setLanguage(code);
     notifyListeners();
+    if (store.reminder.enabled) _scheduleReminders();
+  }
+
+  /// 'system', 'light' or 'dark'.
+  String get themeMode => store.themeMode;
+
+  Future<void> setThemeMode(String mode) async {
+    await store.setThemeMode(mode);
+    notifyListeners();
+  }
+
+  ReminderSettings get reminder => store.reminder;
+
+  /// Saves the reminder and schedules it. When turning it on, asks the phone
+  /// for permission first; returns false if the person said no.
+  Future<bool> setReminder(ReminderSettings settings) async {
+    var allowed = true;
+    if (settings.enabled) {
+      try {
+        allowed = await Reminders.instance.requestPermission();
+      } catch (_) {
+        allowed = false;
+      }
+    }
+    await store.setReminder(settings);
+    notifyListeners();
+    await _scheduleReminders();
+    return allowed;
+  }
+
+  /// The text of one reminder: that day's mysteries and the time of day.
+  ScheduledReminder reminderFor(DateTime at) {
+    final set = content.mysterySet(mysteriesForDate(at).set).title;
+    final period = ui.sub('reminderPeriods', periodOf(at.hour * 60 + at.minute));
+    return ScheduledReminder(
+      at: at,
+      title: ui.s('reminderTitle'),
+      body: ui.s('reminderBody', {'set': set, 'period': period}),
+    );
+  }
+
+  Future<void> _scheduleReminders() async {
+    final times = reminderTimes(store.reminder, DateTime.now());
+    try {
+      await Reminders.instance.replaceAll(
+        [for (final t in times.take(Reminders.maxScheduled)) reminderFor(t)],
+        channelName: ui.s('reminderChannel'),
+      );
+    } catch (e) {
+      debugPrint('Could not schedule reminders: $e');
+    }
   }
 
   ActiveSession? get active => store.active;

@@ -59,6 +59,8 @@ test/                 Engine and content tests
 - `engine/rosary.dart` turns the rosary into a flat list of 79 steps (74 without the Fatima Prayer). Every view reads this list.
 - `engine/mysteries.dart` picks the mysteries by weekday. On Sundays of Advent and Christmas it picks the Joyful mysteries; on Sundays of Lent, the Sorrowful.
 - `data/progress.dart` saves your place after every step, so a rosary interrupted by a call resumes exactly there. It also keeps the days you prayed for the streak.
+- **Daily reminder** (Settings › Daily reminder): `engine/reminder_plan.dart` works out the next 30 reminder times in local time, and `data/reminders.dart` schedules each one with that day's mysteries in the text. The app tops up the 30 days every time it opens. If the app isn't opened for a month, reminders stop until it is.
+- **Light and dark mode** (Settings › Appearance: Automatic, Light, Dark): `theme/app_theme.dart` holds both palettes from the design. Automatic follows the phone.
 
 ## Content
 

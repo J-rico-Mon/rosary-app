@@ -412,7 +412,7 @@ class _BottomBar extends StatelessWidget {
                 icon: const Icon(Icons.chevron_left_rounded),
                 label: Text(ui.s('back')),
                 style: TextButton.styleFrom(
-                  foregroundColor: dark ? AppColors.onPrimary : AppColors.primary,
+                  foregroundColor: dark ? AppColors.onPrimary : AppColors.primaryText,
                   minimumSize: const Size(44, 48),
                 ),
               ),

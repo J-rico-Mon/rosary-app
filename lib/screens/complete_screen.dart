@@ -45,7 +45,7 @@ class CompleteScreen extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(color: AppColors.gold.withAlpha(128)),
                 ),
-                child: const Icon(Icons.check_rounded, size: 52, color: AppColors.accentText),
+                child: Icon(Icons.check_rounded, size: 52, color: AppColors.accentText),
               ),
             ),
             const SizedBox(height: 16),
@@ -84,7 +84,7 @@ class CompleteScreen extends StatelessWidget {
                           color: AppColors.gold.withAlpha(51),
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.local_fire_department_outlined, color: AppColors.gold),
+                        child: Icon(Icons.local_fire_department_outlined, color: AppColors.gold),
                       ),
                       const SizedBox(width: 14),
                       Expanded(

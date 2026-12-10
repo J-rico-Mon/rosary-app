@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../content/content.dart';
+import '../engine/reminder_plan.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import 'reminder_screen.dart';
 
-/// Settings available today. Voice, reminders, sign-in and Premium come later.
+/// Settings available today. Voice, sign-in and Premium come later.
 class MeScreen extends StatelessWidget {
   const MeScreen({super.key});
 
@@ -14,6 +16,9 @@ class MeScreen extends StatelessWidget {
     final app = AppScope.of(context);
     final ui = app.ui;
     final sizes = ui.list('textSizes');
+    final modes = ui.list('themeModes');
+    const modeValues = ['system', 'light', 'dark'];
+    final reminder = app.reminder;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
       children: [
@@ -37,6 +42,41 @@ class MeScreen extends StatelessWidget {
                 selected: {app.language},
                 showSelectedIcon: false,
                 onSelectionChanged: (s) => app.setLanguage(s.first),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        ListRow(
+          icon: const Icon(Icons.notifications_none_rounded),
+          title: ui.s('dailyReminder'),
+          subtitle: reminder.enabled
+              ? '${formatTime(reminder.minutes)} · ${reminderDaysSummary(ui, reminder)}'
+              : ui.s('off'),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const ReminderScreen()),
+          ),
+        ),
+        const SizedBox(height: 12),
+        SurfaceCard(
+          radius: 18,
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(ui.s('appearance'), style: AppText.bodyStrong()),
+              const SizedBox(height: 10),
+              SegmentedButton<String>(
+                segments: [
+                  for (var i = 0; i < modeValues.length; i++)
+                    ButtonSegment<String>(
+                      value: modeValues[i],
+                      label: Text(i < modes.length ? modes[i] : modeValues[i]),
+                    ),
+                ],
+                selected: {app.themeMode},
+                showSelectedIcon: false,
+                onSelectionChanged: (s) => app.setThemeMode(s.first),
               ),
             ],
           ),

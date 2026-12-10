@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../engine/reminder_plan.dart';
 import '../engine/rosary.dart';
 
 String dayKey(DateTime d) =>
@@ -75,6 +76,10 @@ class ProgressStore {
   static const _fatimaKey = 'fatimaPrayer';
   static const _textSizeKey = 'textSize';
   static const _languageKey = 'language';
+  static const _themeModeKey = 'themeMode';
+  static const _reminderOnKey = 'reminderOn';
+  static const _reminderMinutesKey = 'reminderMinutes';
+  static const _reminderDaysKey = 'reminderDays';
 
   final SharedPreferences _prefs;
 
@@ -121,4 +126,29 @@ class ProgressStore {
   String? get language => _prefs.getString(_languageKey);
 
   Future<void> setLanguage(String code) => _prefs.setString(_languageKey, code);
+
+  /// 'system', 'light' or 'dark'.
+  String get themeMode {
+    final v = _prefs.getString(_themeModeKey);
+    return v == 'light' || v == 'dark' ? v! : 'system';
+  }
+
+  Future<void> setThemeMode(String mode) => _prefs.setString(_themeModeKey, mode);
+
+  ReminderSettings get reminder {
+    final saved = _prefs.getInt(_reminderMinutesKey);
+    final minutes =
+        saved == null || saved < 0 || saved >= 24 * 60 ? ReminderSettings.defaultMinutes : saved;
+    return ReminderSettings(
+      enabled: _prefs.getBool(_reminderOnKey) ?? false,
+      minutes: minutes,
+      days: ReminderSettings.daysFromMask(_prefs.getInt(_reminderDaysKey) ?? 0x7F),
+    );
+  }
+
+  Future<void> setReminder(ReminderSettings r) async {
+    await _prefs.setBool(_reminderOnKey, r.enabled);
+    await _prefs.setInt(_reminderMinutesKey, r.minutes);
+    await _prefs.setInt(_reminderDaysKey, r.dayMask);
+  }
 }

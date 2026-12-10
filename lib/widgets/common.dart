@@ -29,9 +29,9 @@ class PillButton extends StatelessWidget {
       PillStyle.secondary => (
           AppColors.surface,
           AppColors.ink,
-          const BorderSide(color: AppColors.border, width: 1.5)
+          BorderSide(color: AppColors.border, width: 1.5)
         ),
-      PillStyle.ghost => (Colors.transparent, AppColors.primary, BorderSide.none),
+      PillStyle.ghost => (Colors.transparent, AppColors.primaryText, BorderSide.none),
       PillStyle.light => (AppColors.surface, AppColors.ink, BorderSide.none),
     };
     final shape = StadiumBorder(side: side);
@@ -111,10 +111,12 @@ class CircleIconButton extends StatelessWidget {
 
 /// Small upper-case label.
 class Overline extends StatelessWidget {
-  const Overline(this.text, {super.key, this.color = AppColors.inkSecondary});
+  const Overline(this.text, {super.key, this.color});
 
   final String text;
-  final Color color;
+
+  /// Defaults to the secondary ink color.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) =>
@@ -128,25 +130,29 @@ class SurfaceCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(20),
     this.radius = 22,
-    this.borderColor = AppColors.border,
+    this.borderColor,
     this.borderWidth = 1,
-    this.color = AppColors.surface,
+    this.color,
   });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
   final double radius;
-  final Color borderColor;
+
+  /// Defaults to the border color.
+  final Color? borderColor;
   final double borderWidth;
-  final Color color;
+
+  /// Defaults to the surface color.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => Container(
         padding: padding,
         decoration: BoxDecoration(
-          color: color,
+          color: color ?? AppColors.surface,
           borderRadius: BorderRadius.circular(radius),
-          border: Border.all(color: borderColor, width: borderWidth),
+          border: Border.all(color: borderColor ?? AppColors.border, width: borderWidth),
         ),
         child: child,
       );
@@ -199,7 +205,7 @@ class ListRow extends StatelessWidget {
                   ),
                   alignment: Alignment.center,
                   child: IconTheme(
-                    data: const IconThemeData(color: AppColors.accentText, size: 22),
+                    data: IconThemeData(color: AppColors.accentText, size: 22),
                     child: icon,
                   ),
                 ),
@@ -214,7 +220,7 @@ class ListRow extends StatelessWidget {
                   ),
                 ),
                 if (onTap != null)
-                  const Icon(Icons.chevron_right_rounded, color: AppColors.inkSecondary),
+                  Icon(Icons.chevron_right_rounded, color: AppColors.inkSecondary),
               ],
             ),
           ),
@@ -337,7 +343,7 @@ class DecadeBar extends StatelessWidget {
                 color: i < current
                     ? AppColors.gold
                     : i == current
-                        ? (dark ? AppColors.onPrimary : AppColors.primary)
+                        ? (dark ? AppColors.onPrimary : AppColors.primaryText)
                         : (dark ? AppColors.onPrimaryFaint : AppColors.border),
               ),
             ),
@@ -385,7 +391,7 @@ class BeadStrand extends StatelessWidget {
       return CrossIcon(
         size: 26,
         strokeWidth: 2.4,
-        color: isCurrent ? AppColors.primary : (isDone ? AppColors.gold : AppColors.inkSecondary),
+        color: isCurrent ? AppColors.primaryText : (isDone ? AppColors.gold : AppColors.inkSecondary),
       );
     }
     if (piece == RosaryPiece.centerpiece) {
@@ -395,9 +401,9 @@ class BeadStrand extends StatelessWidget {
           width: 12,
           height: 12,
           decoration: BoxDecoration(
-            color: isCurrent ? AppColors.primary : (isDone ? AppColors.gold : Colors.transparent),
+            color: isCurrent ? AppColors.primaryText : (isDone ? AppColors.goldFill : Colors.transparent),
             border: Border.all(
-              color: isCurrent ? AppColors.primary : (isDone ? AppColors.gold : AppColors.inkSecondary),
+              color: isCurrent ? AppColors.primaryText : (isDone ? AppColors.gold : AppColors.inkSecondary),
               width: 2,
             ),
             borderRadius: BorderRadius.circular(2),
@@ -411,7 +417,7 @@ class BeadStrand extends StatelessWidget {
         width: 20,
         height: 20,
         decoration: BoxDecoration(
-          color: AppColors.primary,
+          color: AppColors.primaryText,
           shape: BoxShape.circle,
           border: Border.all(color: AppColors.accentSoft, width: 4, strokeAlign: BorderSide.strokeAlignOutside),
         ),
@@ -423,7 +429,7 @@ class BeadStrand extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isDone ? AppColors.gold : (big ? Colors.transparent : AppColors.border),
+        color: isDone ? AppColors.goldFill : (big ? Colors.transparent : AppColors.border),
         border: big && !isDone ? Border.all(color: AppColors.inkSecondary, width: 2) : null,
       ),
     );
@@ -470,7 +476,7 @@ class WeekDots extends StatelessWidget {
     final isToday = date.year == today.year && date.month == today.month && date.day == today.day;
     final Color fill;
     if (prayed) {
-      fill = AppColors.gold;
+      fill = AppColors.goldFill;
     } else if (isToday) {
       fill = dark ? Colors.transparent : AppColors.surface;
     } else {
@@ -491,7 +497,7 @@ class WeekDots extends StatelessWidget {
               color: fill,
               shape: BoxShape.circle,
               border: isToday && !prayed
-                  ? Border.all(color: dark ? AppColors.onPrimary : AppColors.primary, width: 2)
+                  ? Border.all(color: dark ? AppColors.onPrimary : AppColors.primaryText, width: 2)
                   : null,
             ),
             child: prayed

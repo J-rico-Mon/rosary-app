@@ -81,7 +81,10 @@ class Ui {
     'reflection', 'tapToContinue', 'tapToBegin', 'leaveTitle', 'leaveBody', 'keepPraying',
     'leave', 'textSize', 'textSizes', 'endSession', 'completeMeta', 'minutesShort',
     'prayed', 'decades', 'hailMarys', 'prayersTitle', 'meTitle', 'comingNext', 'stepOf',
-    'language',
+    'language', 'dailyReminder', 'off', 'reminderQuestion', 'reminderIntro', 'reminderPickTime',
+    'reminderSlots', 'repeatOn', 'everyDay', 'noDays', 'daysAWeek', 'reminderTitle', 'reminderBody',
+    'reminderPeriods', 'reminderChannel', 'remindMe', 'notNow', 'reminderTurnOff', 'reminderSaved',
+    'reminderDenied', 'appearance', 'themeModes',
   ];
 
   /// A string, with {placeholders} filled in.
