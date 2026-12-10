@@ -110,7 +110,6 @@ class _ReminderScreenState extends State<ReminderScreen> {
                       ),
                     ),
                   ),
-                  Center(child: Text(ui.s('reminderPickTime'), style: AppText.small())),
                   const SizedBox(height: 20),
                   Row(
                     children: [
@@ -126,6 +125,14 @@ class _ReminderScreenState extends State<ReminderScreen> {
                         ),
                       ],
                     ],
+                  ),
+                  const SizedBox(height: 8),
+                  _CustomTimeRow(
+                    label: ui.s('customTime'),
+                    hint: ui.s('customTimeHint'),
+                    // Selected when the time isn't one of the four quick picks.
+                    time: reminderPresets.contains(_draft.minutes) ? null : formatTime(_draft.minutes),
+                    onTap: _pickTime,
                   ),
                   const SizedBox(height: 28),
                   Row(
@@ -251,6 +258,64 @@ class _SlotChip extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Custom time": opens the clock to pick any time. Shows the time once picked.
+class _CustomTimeRow extends StatelessWidget {
+  const _CustomTimeRow({required this.label, required this.hint, required this.time, required this.onTap});
+
+  final String label;
+  final String hint;
+
+  /// The picked time, or null when one of the quick picks is selected.
+  final String? time;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final selected = time != null;
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: selected ? AppColors.primary : AppColors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(
+            color: selected ? AppColors.primary : AppColors.border,
+            width: selected ? 2 : 1,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+            child: Row(
+              children: [
+                Icon(Icons.schedule_rounded,
+                    size: 20, color: selected ? AppColors.onPrimary : AppColors.accentText),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(label,
+                      style: AppText.bodyStrong(color: selected ? AppColors.onPrimary : AppColors.ink)),
+                ),
+                Text(
+                  time ?? hint,
+                  style: selected
+                      ? AppText.label(color: AppColors.onPrimary)
+                      : AppText.small(),
+                ),
+                const SizedBox(width: 4),
+                Icon(Icons.chevron_right_rounded,
+                    color: selected ? AppColors.onPrimaryMuted : AppColors.inkSecondary),
               ],
             ),
           ),

@@ -169,5 +169,7 @@
     "Automatic",
     "Light",
     "Dark"
-  ]
+  ],
+  "customTime": "Custom time",
+  "customTimeHint": "Pick any time"
 }

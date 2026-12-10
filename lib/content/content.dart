@@ -84,7 +84,7 @@ class Ui {
     'language', 'dailyReminder', 'off', 'reminderQuestion', 'reminderIntro', 'reminderPickTime',
     'reminderSlots', 'repeatOn', 'everyDay', 'noDays', 'daysAWeek', 'reminderTitle', 'reminderBody',
     'reminderPeriods', 'reminderChannel', 'remindMe', 'notNow', 'reminderTurnOff', 'reminderSaved',
-    'reminderDenied', 'appearance', 'themeModes',
+    'reminderDenied', 'appearance', 'themeModes', 'customTime', 'customTimeHint',
   ];
 
   /// A string, with {placeholders} filled in.

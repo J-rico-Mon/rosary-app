@@ -169,5 +169,7 @@
     "Awtomatiko",
     "Maliwanag",
     "Madilim"
-  ]
+  ],
+  "customTime": "Ibang oras",
+  "customTimeHint": "Pumili ng oras"
 }
