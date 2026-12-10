@@ -1,49 +1,63 @@
 # Rosary App
 
-A calm, minimal rosary app for iOS and Android, built with Expo (SDK 58) and React Native.
+A calm, minimal rosary app for iOS and Android, built with Flutter.
 
-**Status: Phase 0, Foundations.** A full rosary can be prayed in guided text mode, fully offline, and it resumes where you stopped.
+**Status: Phase 0, Foundations (Flutter port).** A full rosary can be prayed in guided text mode, fully offline, and it resumes where you stopped. Screens follow the Round 1 design: Home, Choose mysteries, Prayer session and Rosary complete, plus simple Prayers and Settings tabs.
+
+## First-time setup
+
+You need the [Flutter SDK](https://docs.flutter.dev/get-started/install) (3.27 or newer).
+
+This repo holds the app code but not the generated iOS and Android project folders. Create them once, in this folder:
+
+```bash
+flutter create . --platforms=android,ios --org com.jecocreates --project-name rosary_app
+flutter pub get
+```
+
+`flutter create .` only adds the missing native folders; it does not overwrite `lib/`, `test/` or `pubspec.yaml`. Commit the new `android/` and `ios/` folders after that.
 
 ## Run it on your phone
 
-1. Install the Expo Go app on your phone and update it to the latest version.
-2. On your computer, in this folder:
+```bash
+flutter devices        # check your phone or simulator is listed
+flutter run            # build and launch
+```
 
-   ```bash
-   npm install
-   npx expo start
-   ```
+- **Android:** turn on Developer options and USB debugging, plug in the phone, then `flutter run`.
+- **iPhone:** needs a Mac with Xcode. Open `ios/Runner.xcworkspace` once to pick your signing team, then `flutter run`.
 
-3. Scan the QR code: with the Camera app on iPhone, or from inside Expo Go on Android. Your phone and computer must be on the same Wi-Fi.
-   If they can't see each other, run `npx expo start --tunnel` instead.
-
-## Scripts
+## Commands
 
 | Command | What it does |
 | --- | --- |
-| `npm start` | Start the dev server |
-| `npm test` | Run the prayer engine tests |
-| `npm run typecheck` | Check TypeScript |
-| `npm run lint` | Lint |
+| `flutter run` | Build and launch on a connected device |
+| `flutter test` | Run the prayer engine tests |
+| `flutter analyze` | Lint and type-check |
+| `dart format .` | Format the code |
 
 ## Project layout
 
 ```
-src/
-  app/            Screens (Expo Router): index = Home, pray = Pray
-  components/     Button, BeadRow
-  content/        Content packs, one folder per language
-    en/           prayers.json, mysteries.json, ui.json
-  db/             SQLite schema and session storage
-  engine/         Prayer engine: rosary steps, mysteries by day, liturgical seasons
-  constants/      Colors, fonts, spacing
+lib/
+  main.dart           App shell and the four tabs
+  engine/             Prayer engine: rosary steps, mysteries by day, liturgical seasons
+  content/            Loads the content packs below
+  data/               Saves your place, prayed days and settings on the device
+  state/              App state shared by the screens
+  theme/              Colors and type from the design
+  widgets/            Buttons, rows, rosary icon, bead strand, week dots
+  screens/            Home, Mysteries, Prayer session, Complete, Prayers, Me
+assets/content/
+  en/                 prayers.json, mysteries.json, ui.json
+test/                 Engine and content tests
 ```
 
 ## How it works
 
-- `engine/rosary.ts` turns the rosary into a flat list of 79 steps (74 without the Fatima Prayer). Every view reads this list.
-- `engine/mysteries.ts` picks the mysteries by weekday. On Sundays of Advent and Christmas it picks the Joyful mysteries; on Sundays of Lent, the Sorrowful.
-- `db/database.ts` saves your place after every step, so a rosary interrupted by a call resumes exactly there.
+- `engine/rosary.dart` turns the rosary into a flat list of 79 steps (74 without the Fatima Prayer). Every view reads this list.
+- `engine/mysteries.dart` picks the mysteries by weekday. On Sundays of Advent and Christmas it picks the Joyful mysteries; on Sundays of Lent, the Sorrowful.
+- `data/progress.dart` saves your place after every step, so a rosary interrupted by a call resumes exactly there. It also keeps the days you prayed for the streak.
 
 ## Content
 
@@ -53,4 +67,8 @@ src/
 
 ## Adding a language
 
-Copy `src/content/en/` to a new folder (for example `fil/`), translate the three files, and register it in `src/content/index.ts`.
+Copy `assets/content/en/` to a new folder (for example `fil/`), translate the three files, add the folder under `assets:` in `pubspec.yaml`, and load it with `ContentPack.load('fil')`. The content test checks that every UI key the screens use is present.
+
+## Fonts
+
+Cormorant Garamond and DM Sans load through `google_fonts`, which downloads them on first launch and caches them. Before release, bundle the font files in `assets/fonts/` so the app looks right offline from the first run.
