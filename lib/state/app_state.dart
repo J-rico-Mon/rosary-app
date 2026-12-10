@@ -1,0 +1,104 @@
+import 'package:flutter/widgets.dart';
+
+import '../content/content.dart';
+import '../data/progress.dart';
+import '../engine/rosary.dart';
+
+/// What finishing a rosary produced, for the Complete screen.
+class Completion {
+  const Completion({required this.set, required this.minutes, required this.hailMarys});
+
+  final MysterySetId set;
+  final int minutes;
+  final int hailMarys;
+}
+
+/// App-wide state: the loaded content and the saved progress.
+class AppState extends ChangeNotifier {
+  AppState._(this.content, this.store);
+
+  static Future<AppState> load() async {
+    final store = await ProgressStore.open();
+    final content = await ContentPack.load('en');
+    return AppState._(content, store);
+  }
+
+  final ContentPack content;
+  final ProgressStore store;
+
+  Ui get ui => content.ui;
+
+  ActiveSession? get active => store.active;
+
+  int get streak => streakFrom(store.prayedDays, DateTime.now());
+
+  Set<String> get prayedDays => store.prayedDays;
+
+  bool get fatimaPrayer => store.fatimaPrayer;
+
+  int get textSize => store.textSize;
+
+  /// The steps for a session, built with the Fatima setting it started with.
+  List<RosaryStep> stepsFor(ActiveSession session) =>
+      buildRosary(session.set, fatimaPrayer: session.fatimaPrayer);
+
+  /// Resume the open rosary if it is for [set]; otherwise start a new one.
+  Future<ActiveSession> startOrResume(MysterySetId set) async {
+    final open = active;
+    if (open != null && open.set == set) return open;
+    final session = ActiveSession(
+      set: set,
+      step: 0,
+      startedAt: DateTime.now(),
+      fatimaPrayer: fatimaPrayer,
+    );
+    await store.saveActive(session);
+    notifyListeners();
+    return session;
+  }
+
+  Future<void> saveStep(ActiveSession session, int step) async {
+    await store.saveActive(session.copyWith(step: step));
+    notifyListeners();
+  }
+
+  Future<Completion> finish(ActiveSession session) async {
+    final now = DateTime.now();
+    await store.markPrayed(now);
+    await store.saveActive(null);
+    notifyListeners();
+    final minutes = now.difference(session.startedAt).inMinutes;
+    final hailMarys = stepsFor(session)
+        .whereType<PrayerStep>()
+        .where((s) => s.prayer == PrayerId.hailMary)
+        .length;
+    return Completion(set: session.set, minutes: minutes < 1 ? 1 : minutes, hailMarys: hailMarys);
+  }
+
+  Future<void> abandon() async {
+    await store.saveActive(null);
+    notifyListeners();
+  }
+
+  Future<void> setFatimaPrayer(bool value) async {
+    await store.setFatimaPrayer(value);
+    notifyListeners();
+  }
+
+  Future<void> setTextSize(int value) async {
+    await store.setTextSize(value);
+    notifyListeners();
+  }
+}
+
+class AppScope extends InheritedNotifier<AppState> {
+  const AppScope({super.key, required AppState super.notifier, required super.child});
+
+  /// Read and rebuild when state changes.
+  static AppState of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
+
+  /// Read without rebuilding, for callbacks.
+  static AppState read(BuildContext context) =>
+      (context.getElementForInheritedWidgetOfExactType<AppScope>()!.widget as AppScope).notifier!;
+}
