@@ -182,9 +182,9 @@ BeadPosition _decadeAt(int? decade, int current, int prayed) => BeadPosition(
 
 BeadPosition beadPosition(RosaryStep step) {
   switch (step) {
-    case MysteryStep m:
+    case final MysteryStep m:
       return _decadeAt(m.decade, -1, 0);
-    case PrayerStep p:
+    case final PrayerStep p:
       switch (p.section) {
         case Section.opening:
           // Sign of the Cross and Creed on the crucifix, then the first Our Father bead.
