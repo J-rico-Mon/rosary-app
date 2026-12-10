@@ -114,28 +114,23 @@ void main() {
     expect([c.set, c.season], [MysterySetId.glorious, null]);
   });
 
-  test('English content pack has every prayer and 5 complete mysteries per set', () {
-    Map<String, dynamic> read(String name) =>
-        jsonDecode(File('assets/content/en/$name.json').readAsStringSync()) as Map<String, dynamic>;
-    final pack = ContentPack.fromJson('en', read('prayers'), read('mysteries'), read('ui'));
-    for (final step in buildRosary(MysterySetId.joyful).whereType<PrayerStep>()) {
-      expect(pack.prayer(step.prayer).text, isNotEmpty, reason: step.prayer.name);
-    }
-    for (final id in mysterySets) {
-      final set = pack.mysterySet(id);
-      expect(set.mysteries.length, 5, reason: id.name);
-      for (final m in set.mysteries) {
-        expect(
-          [m.title, m.fruit, m.scriptureRef, m.scriptureText, m.reflection].every((s) => s.isNotEmpty),
-          isTrue,
-          reason: m.title,
-        );
-      }
-    }
-    // Every key the Flutter screens read exists.
-    for (final key in Ui.requiredKeys) {
-      expect(pack.ui.raw.containsKey(key), isTrue, reason: key);
-    }
+  for (final language in supportedLanguages.keys) {
+    test('$language content pack has every prayer, 5 mysteries per set and every UI key', () {
+      Map<String, dynamic> read(String name) =>
+          jsonDecode(File('assets/content/$language/$name.json').readAsStringSync())
+              as Map<String, dynamic>;
+      final pack = ContentPack.fromJson(language, read('prayers'), read('mysteries'), read('ui'));
+      checkPack(pack);
+    });
+  }
+
+  test('English and Filipino ui.json have the same keys', () {
+    Set<String> keys(String language) =>
+        (jsonDecode(File('assets/content/$language/ui.json').readAsStringSync())
+                as Map<String, dynamic>)
+            .keys
+            .toSet();
+    expect(keys('fil'), keys('en'));
   });
 
   test('bead positions follow the physical rosary', () {
@@ -167,4 +162,26 @@ void main() {
     expect(streakFrom({'2026-11-30', '2026-12-01'}, DateTime(2026, 12, 1)), 2);
     expect(streakFrom(<String>{}, today), 0);
   });
+}
+
+/// Every prayer present, 5 complete mysteries per set, every UI key the screens read.
+void checkPack(ContentPack pack) {
+  for (final step in buildRosary(MysterySetId.joyful).whereType<PrayerStep>()) {
+    expect(pack.prayer(step.prayer).text, isNotEmpty, reason: step.prayer.name);
+  }
+  for (final id in mysterySets) {
+    final set = pack.mysterySet(id);
+    expect(set.mysteries.length, 5, reason: id.name);
+    for (final m in set.mysteries) {
+      expect(
+        [m.title, m.fruit, m.scriptureRef, m.scriptureText, m.reflection].every((s) => s.isNotEmpty),
+        isTrue,
+        reason: m.title,
+      );
+    }
+  }
+  // Every key the Flutter screens read exists.
+  for (final key in Ui.requiredKeys) {
+    expect(pack.ui.raw.containsKey(key), isTrue, reason: key);
+  }
 }

@@ -19,14 +19,29 @@ class AppState extends ChangeNotifier {
 
   static Future<AppState> load() async {
     final store = await ProgressStore.open();
-    final content = await ContentPack.load('en');
+    final content = await ContentPack.load(store.language ?? deviceLanguage());
     return AppState._(content, store);
   }
 
-  final ContentPack content;
+  /// Filipino if the phone is set to Filipino or Tagalog, otherwise English.
+  static String deviceLanguage() {
+    final code = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+    return code == 'fil' || code == 'tl' ? 'fil' : 'en';
+  }
+
+  ContentPack content;
   final ProgressStore store;
 
   Ui get ui => content.ui;
+
+  String get language => content.language;
+
+  Future<void> setLanguage(String code) async {
+    if (code == content.language || !supportedLanguages.containsKey(code)) return;
+    content = await ContentPack.load(code);
+    await store.setLanguage(code);
+    notifyListeners();
+  }
 
   ActiveSession? get active => store.active;
 

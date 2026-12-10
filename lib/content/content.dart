@@ -55,6 +55,9 @@ class MysterySetContent {
   final List<Mystery> mysteries;
 }
 
+/// Languages the app ships, by code, with each name written in that language.
+const Map<String, String> supportedLanguages = {'en': 'English', 'fil': 'Filipino'};
+
 /// Replace {name} placeholders in a UI string.
 String fill(String template, Map<String, Object> values) =>
     template.replaceAllMapped(RegExp(r'\{(\w+)\}'), (m) => '${values[m.group(1)] ?? ''}');
@@ -78,6 +81,7 @@ class Ui {
     'reflection', 'tapToContinue', 'tapToBegin', 'leaveTitle', 'leaveBody', 'keepPraying',
     'leave', 'textSize', 'textSizes', 'endSession', 'completeMeta', 'minutesShort',
     'prayed', 'decades', 'hailMarys', 'prayersTitle', 'meTitle', 'comingNext', 'stepOf',
+    'language',
   ];
 
   /// A string, with {placeholders} filled in.

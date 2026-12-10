@@ -133,5 +133,6 @@
   "prayersTitle": "Prayers",
   "meTitle": "Settings",
   "comingNext": "Voice, reminders, sign-in and Premium arrive in the next build.",
-  "stepOf": "Step {n} of {total}"
+  "stepOf": "Step {n} of {total}",
+  "language": "Language"
 }

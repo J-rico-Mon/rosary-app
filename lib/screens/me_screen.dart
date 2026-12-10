@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../content/content.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
@@ -20,6 +21,27 @@ class MeScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
           child: Semantics(header: true, child: Text(ui.s('meTitle'), style: AppText.title())),
         ),
+        SurfaceCard(
+          radius: 18,
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(ui.s('language'), style: AppText.bodyStrong()),
+              const SizedBox(height: 10),
+              SegmentedButton<String>(
+                segments: [
+                  for (final entry in supportedLanguages.entries)
+                    ButtonSegment<String>(value: entry.key, label: Text(entry.value)),
+                ],
+                selected: {app.language},
+                showSelectedIcon: false,
+                onSelectionChanged: (s) => app.setLanguage(s.first),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
         SurfaceCard(
           radius: 18,
           padding: const EdgeInsets.fromLTRB(16, 4, 10, 4),

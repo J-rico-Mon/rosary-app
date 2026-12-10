@@ -74,6 +74,7 @@ class ProgressStore {
   static const _daysKey = 'prayedDays';
   static const _fatimaKey = 'fatimaPrayer';
   static const _textSizeKey = 'textSize';
+  static const _languageKey = 'language';
 
   final SharedPreferences _prefs;
 
@@ -115,4 +116,9 @@ class ProgressStore {
   Future<void> setTextSize(int value) => _prefs.setInt(_textSizeKey, _clampSize(value));
 
   static int _clampSize(int v) => v < 0 ? 0 : (v > 2 ? 2 : v);
+
+  /// The language the person picked, or null if they never picked one.
+  String? get language => _prefs.getString(_languageKey);
+
+  Future<void> setLanguage(String code) => _prefs.setString(_languageKey, code);
 }

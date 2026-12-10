@@ -61,13 +61,17 @@ test/                 Engine and content tests
 
 ## Content
 
-- Prayers: traditional English wording.
-- Scripture: Douay-Rheims (Challoner revision), public domain.
-- Reflections: written for this app. **Draft: needs review by a priest or catechist before launch.**
+The app ships in English (`en`) and Filipino (`fil`). On first launch it follows the phone's language; people can switch in Settings › Language.
+
+- Prayers: traditional English wording, and the traditional Tagalog prayers (Ama Namin, Aba Ginoong Maria, Sumasampalataya, Aba Po Santa Mariang Hari).
+- Scripture (English): Douay-Rheims (Challoner revision), public domain.
+- Scripture (Filipino): **working translation. Replace with an approved Tagalog Bible text (and its license or permission) before launch.**
+- Reflections: written for this app in both languages. **Draft: needs review by a priest or catechist before launch.**
+- Filipino UI copy: **first draft, needs review by a native speaker.**
 
 ## Adding a language
 
-Copy `assets/content/en/` to a new folder (for example `fil/`), translate the three files, add the folder under `assets:` in `pubspec.yaml`, and load it with `ContentPack.load('fil')`. The content test checks that every UI key the screens use is present.
+Copy `assets/content/en/` to a new folder, translate the three files, add the folder under `assets:` in `pubspec.yaml`, and add the code and name to `supportedLanguages` in `lib/content/content.dart`. The tests check that every prayer, mystery and UI key is present.
 
 ## Fonts
 

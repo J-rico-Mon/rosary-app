@@ -1,0 +1,202 @@
+{
+  "joyful": {
+    "title": "Misteryo ng Tuwa",
+    "mysteries": [
+      {
+        "title": "Ang Pagbati ng Anghel kay Maria",
+        "fruit": "Kababaang-loob",
+        "scripture": {
+          "ref": "Lucas 1:38",
+          "text": "Sinabi ni Maria: Narito ang alipin ng Panginoon; mangyari sa akin ayon sa iyong salita. At iniwan siya ng anghel."
+        },
+        "reflection": "Sumagot si Maria ng oo sa Diyos kahit hindi niya alam ang buong plano. Hilingin ang biyayang magtiwala sa Diyos sa susunod na hakbang, bago pa makita ang iba."
+      },
+      {
+        "title": "Ang Pagdalaw ni Maria kay Santa Isabel",
+        "fruit": "Pag-ibig sa kapwa",
+        "scripture": {
+          "ref": "Lucas 1:42",
+          "text": "At siya'y sumigaw nang malakas at nagsabi: Pinagpala ka sa babaeng lahat, at pinagpala ang bunga ng iyong sinapupunan."
+        },
+        "reflection": "Dala si Hesus, nagmadali si Maria para paglingkuran ang kanyang pinsan. Isipin ang isang taong nangangailangan ng iyong panahon ngayong linggo."
+      },
+      {
+        "title": "Ang Pagsilang ni Hesus",
+        "fruit": "Pagiging dukha sa espiritu",
+        "scripture": {
+          "ref": "Lucas 2:7",
+          "text": "At isinilang niya ang kanyang panganay na lalaki, binalot ng lampin at inihiga sa isang sabsaban, sapagkat walang lugar para sa kanila sa bahay-panuluyan."
+        },
+        "reflection": "Dumating ang Diyos sa isang sabsaban, hindi sa palasyo. Bigyan Siya ng puwang sa pusong hindi kailangang maging perpekto muna."
+      },
+      {
+        "title": "Ang Paghahandog kay Hesus sa Templo",
+        "fruit": "Pagsunod",
+        "scripture": {
+          "ref": "Lucas 2:22",
+          "text": "At nang matapos ang mga araw ng kanilang paglilinis ayon sa kautusan ni Moises, dinala nila Siya sa Jerusalem upang iharap sa Panginoon."
+        },
+        "reflection": "Inihandog nina Maria at Jose ang kanilang Anak sa Diyos, tapat sa kautusan. Ialay sa Diyos ang pinakamahalaga sa iyo."
+      },
+      {
+        "title": "Ang Pagkatagpo kay Hesus sa Templo",
+        "fruit": "Kagalakan sa pagkatagpo kay Hesus",
+        "scripture": {
+          "ref": "Lucas 2:46",
+          "text": "At pagkaraan ng tatlong araw, natagpuan nila Siya sa templo, nakaupo sa gitna ng mga guro, nakikinig at nagtatanong sa kanila."
+        },
+        "reflection": "Pagkatapos ng tatlong araw ng paghahanap, natagpuan nila Siya sa bahay ng Kanyang Ama. Kapag parang malayo ang Diyos, patuloy na maghanap; matatagpuan Siya."
+      }
+    ]
+  },
+  "sorrowful": {
+    "title": "Misteryo ng Hapis",
+    "mysteries": [
+      {
+        "title": "Ang Pananalangin ni Hesus sa Halamanan",
+        "fruit": "Pagsisisi sa kasalanan",
+        "scripture": {
+          "ref": "Lucas 22:42",
+          "text": "Ama, kung ibig Mo, ilayo Mo sa Akin ang kalis na ito; gayunma'y huwag ang kalooban Ko ang mangyari, kundi ang sa Iyo."
+        },
+        "reflection": "Tapat na sinabi ni Hesus sa Ama ang Kanyang kinatatakutan, saka Siya sumuko sa Kanyang kalooban. Dalhin sa Diyos ang sarili mong takot sa ganito ring mga salita."
+      },
+      {
+        "title": "Ang Paghampas kay Hesus na Nakagapos sa Haligi",
+        "fruit": "Kalinisan",
+        "scripture": {
+          "ref": "Juan 19:1",
+          "text": "Kaya't kinuha ni Pilato si Hesus at ipinahampas."
+        },
+        "reflection": "Tiniis ni Hesus sa Kanyang katawan ang mga sugat ng ating mga kasalanan. Humingi ng kalinisan ng puso, isip at katawan."
+      },
+      {
+        "title": "Ang Pagpuputong ng Koronang Tinik",
+        "fruit": "Katapangan",
+        "scripture": {
+          "ref": "Juan 19:2",
+          "text": "At ang mga kawal ay naglala ng isang koronang tinik at ipinutong sa Kanyang ulo, at sinuotan Siya ng balabal na kulay ube."
+        },
+        "reflection": "Kinutya ang tunay na Hari, at Siya'y nanatiling tahimik. Humingi ng tapang na manindigan sa tama kahit pagtawanan ka ng iba."
+      },
+      {
+        "title": "Ang Pagpapasan ng Krus",
+        "fruit": "Pagtitiyaga",
+        "scripture": {
+          "ref": "Juan 19:17",
+          "text": "At pasan ang Kanyang sariling krus, lumabas Siya patungo sa lugar na tinatawag na Kalbaryo, sa Hebreo ay Golgota."
+        },
+        "reflection": "Patuloy na naglakad si Hesus sa ilalim ng pasaning napakabigat para sa isang tao. Pasanin ang pasanin mo ngayong araw nang paisa-isang hakbang, kasama Siya."
+      },
+      {
+        "title": "Ang Pagkamatay ni Hesus sa Krus",
+        "fruit": "Pagtitiis hanggang wakas",
+        "scripture": {
+          "ref": "Lucas 23:46",
+          "text": "At sumigaw si Hesus nang malakas: Ama, sa mga kamay Mo ipinagtatagubilin Ko ang Aking espiritu. At pagkasabi nito, Siya'y nalagutan ng hininga."
+        },
+        "reflection": "Ibinigay ni Hesus ang lahat, hanggang sa huli. Ilagay ang iyong buhay at ang mga mahal mo sa mga kamay ng Ama."
+      }
+    ]
+  },
+  "glorious": {
+    "title": "Misteryo ng Luwalhati",
+    "mysteries": [
+      {
+        "title": "Ang Muling Pagkabuhay ni Hesus",
+        "fruit": "Pananampalataya",
+        "scripture": {
+          "ref": "Marcos 16:6",
+          "text": "Siya'y nabuhay na mag-uli; wala Siya rito. Narito ang lugar na pinaglagyan sa Kanya."
+        },
+        "reflection": "Walang laman ang libingan; hindi kamatayan ang huling salita. Humingi ng pananampalatayang nakakakita lampas sa bawat wakas."
+      },
+      {
+        "title": "Ang Pag-akyat ni Hesus sa Langit",
+        "fruit": "Pag-asa",
+        "scripture": {
+          "ref": "Gawa 1:9",
+          "text": "At pagkasabi Niya ng mga bagay na ito, habang sila'y nakatingin, Siya'y iniakyat, at tinanggap Siya ng isang ulap mula sa kanilang paningin."
+        },
+        "reflection": "Bumalik si Hesus sa Ama upang ihanda ang lugar para sa atin. Itaas ang iyong paningin sa tahanang naghihintay."
+      },
+      {
+        "title": "Ang Pagpanaog ng Espiritu Santo",
+        "fruit": "Pag-ibig sa Diyos",
+        "scripture": {
+          "ref": "Gawa 2:4",
+          "text": "At silang lahat ay napuspos ng Espiritu Santo, at nagsimulang magsalita ng iba't ibang wika, ayon sa ipinagkaloob sa kanila ng Espiritu."
+        },
+        "reflection": "Ang mga takot na alagad ay naging matatapang na saksi. Hilingin sa Espiritu Santo na punuin ka ng parehong apoy."
+      },
+      {
+        "title": "Ang Pag-akyat sa Langit ng Mahal na Birheng Maria",
+        "fruit": "Biyaya ng mapayapang kamatayan",
+        "scripture": {
+          "ref": "Lucas 1:48-49",
+          "text": "Sapagkat nilingap Niya ang kababaan ng Kanyang alipin; mula ngayon, tatawagin akong mapalad ng lahat ng salinlahi. Sapagkat gumawa sa akin ng mga dakilang bagay ang Makapangyarihan, at banal ang Kanyang pangalan."
+        },
+        "reflection": "Iniakyat si Maria sa langit, katawan at kaluluwa. Hilingin sa kanya na manatiling malapit sa iyo sa oras ng iyong kamatayan."
+      },
+      {
+        "title": "Ang Pagpuputong kay Maria bilang Reyna ng Langit at Lupa",
+        "fruit": "Pagtitiwala sa pamamagitan ni Maria",
+        "scripture": {
+          "ref": "Pahayag 12:1",
+          "text": "At isang dakilang tanda ang lumitaw sa langit: isang babaeng nadaramtan ng araw, nasa ilalim ng kanyang mga paa ang buwan, at sa kanyang ulo ay may koronang labindalawang bituin."
+        },
+        "reflection": "Naghahari si Maria bilang Reyna at Ina. Ipagkatiwala sa kanya ang mga intensyong dala mo ngayon."
+      }
+    ]
+  },
+  "luminous": {
+    "title": "Misteryo ng Liwanag",
+    "mysteries": [
+      {
+        "title": "Ang Pagbibinyag kay Hesus sa Ilog Jordan",
+        "fruit": "Pagbubukas sa Espiritu Santo",
+        "scripture": {
+          "ref": "Mateo 3:17",
+          "text": "At narito, isang tinig mula sa langit ang nagsabi: Ito ang minamahal Kong Anak, na lubos Kong kinalulugdan."
+        },
+        "reflection": "Tinawag ng Ama si Hesus na Kanyang minamahal. Alalahanin na sa binyag, ikaw rin ay minamahal Niyang anak."
+      },
+      {
+        "title": "Ang Kasalan sa Cana",
+        "fruit": "Kay Hesus sa pamamagitan ni Maria",
+        "scripture": {
+          "ref": "Juan 2:5",
+          "text": "Sinabi ng Kanyang ina sa mga lingkod: Gawin ninyo ang anumang sabihin Niya sa inyo."
+        },
+        "reflection": "Napansin ni Maria ang pangangailangan at itinuro ang kanyang Anak. Dalhin sa kanya ang nauubos sa iyong buhay."
+      },
+      {
+        "title": "Ang Pagpapahayag ng Kaharian ng Diyos",
+        "fruit": "Pagsisisi at pagtitiwala sa Diyos",
+        "scripture": {
+          "ref": "Marcos 1:15",
+          "text": "At sinabi Niya: Naganap na ang panahon at malapit na ang kaharian ng Diyos. Magsisi kayo at maniwala sa Mabuting Balita."
+        },
+        "reflection": "Tinatawag tayo ni Hesus na manumbalik sa Diyos, ngayon din. Pangalanan ang isang bagay na gusto mong iwan."
+      },
+      {
+        "title": "Ang Pagbabagong-anyo ni Hesus",
+        "fruit": "Pagnanais ng kabanalan",
+        "scripture": {
+          "ref": "Mateo 17:2",
+          "text": "At nagbagong-anyo Siya sa harap nila. Ang Kanyang mukha ay nagliwanag na gaya ng araw, at ang Kanyang mga kasuotan ay pumuti na gaya ng niyebe."
+        },
+        "reflection": "Nasulyapan ng mga alagad ang luwalhati ni Hesus bago ang krus. Hayaang dalhin ka ng liwanag na iyon sa mahihirap na araw."
+      },
+      {
+        "title": "Ang Pagtatatag ng Eukaristiya",
+        "fruit": "Pagsamba",
+        "scripture": {
+          "ref": "Lucas 22:19",
+          "text": "At kumuha Siya ng tinapay, nagpasalamat, pinagputul-putol at ibinigay sa kanila, na sinasabi: Ito ang Aking katawan na ibinibigay para sa inyo. Gawin ninyo ito bilang pag-alaala sa Akin."
+        },
+        "reflection": "Ibinigay ni Hesus ang Kanyang sarili sa atin bilang pagkain. Pasalamatan Siya sa pananatili Niya sa atin sa bawat Misa."
+      }
+    ]
+  }
+}
