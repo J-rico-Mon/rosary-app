@@ -203,6 +203,7 @@ void main() {
 
 /// Every prayer present, 5 complete mysteries per set, every UI key the screens read.
 void checkPack(ContentPack pack) {
+  expect(contentProblems(pack), isEmpty);
   for (final step in buildRosary(MysterySetId.joyful).whereType<PrayerStep>()) {
     expect(pack.prayer(step.prayer).text, isNotEmpty, reason: step.prayer.name);
   }

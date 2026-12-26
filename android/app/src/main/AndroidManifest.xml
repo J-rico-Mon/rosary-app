@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Daily reminders: put them back after the phone restarts. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- Download updated prayers and text (the app works offline without it). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="rosary_app"
         android:name="${applicationName}"

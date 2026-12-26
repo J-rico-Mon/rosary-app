@@ -71,6 +71,9 @@ class ActiveSession {
 class ProgressStore {
   ProgressStore(this._prefs);
 
+  /// Shared with the content cache, which keeps its own keys.
+  SharedPreferences get prefs => _prefs;
+
   static const _sessionKey = 'activeSession';
   static const _daysKey = 'prayedDays';
   static const _fatimaKey = 'fatimaPrayer';

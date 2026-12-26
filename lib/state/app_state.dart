@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../content/content.dart';
+import '../data/content_updates.dart';
 import '../data/progress.dart';
 import '../data/reminders.dart';
 import '../engine/mysteries.dart';
@@ -18,12 +19,15 @@ class Completion {
 
 /// App-wide state: the loaded content and the saved progress.
 class AppState extends ChangeNotifier {
-  AppState._(this.content, this.store);
+  AppState._(this.content, this.store, this._updates);
 
   static Future<AppState> load() async {
     final store = await ProgressStore.open();
-    final content = await ContentPack.load(store.language ?? deviceLanguage());
-    final state = AppState._(content, store);
+    final updates = ContentUpdates(store.prefs);
+    final content = await updates.best(store.language ?? deviceLanguage());
+    final state = AppState._(content, store, updates);
+    // Look online for newer prayers and text; the app opens without waiting.
+    state._checkForContent();
     // Top up the next 30 days of reminders; it must never stop the app from opening.
     if (store.reminder.enabled) state._scheduleReminders();
     return state;
@@ -37,6 +41,18 @@ class AppState extends ChangeNotifier {
 
   ContentPack content;
   final ProgressStore store;
+  final ContentUpdates _updates;
+
+  /// Downloads newer content if there is any and switches to it straight away.
+  Future<void> _checkForContent() async {
+    final asked = content;
+    final fresh = await _updates.check(asked);
+    // Ignore it if the language changed while downloading.
+    if (fresh == null || !identical(asked, content)) return;
+    content = fresh;
+    notifyListeners();
+    if (store.reminder.enabled) _scheduleReminders();
+  }
 
   Ui get ui => content.ui;
 
@@ -44,10 +60,11 @@ class AppState extends ChangeNotifier {
 
   Future<void> setLanguage(String code) async {
     if (code == content.language || !supportedLanguages.containsKey(code)) return;
-    content = await ContentPack.load(code);
+    content = await _updates.best(code);
     await store.setLanguage(code);
     notifyListeners();
     if (store.reminder.enabled) _scheduleReminders();
+    _checkForContent();
   }
 
   /// 'system', 'light' or 'dark'.

@@ -98,6 +98,10 @@ class Ui {
       ((raw[key] as Map<String, dynamic>?)?[name] as String?) ?? name;
 }
 
+/// The content format this build of the app understands. Raise it only when a
+/// change to the JSON files needs new app code; older apps then keep their copy.
+const supportedContentSchema = 1;
+
 /// Everything one language needs. Adding a language = adding a folder with these files.
 class ContentPack {
   const ContentPack({
@@ -105,16 +109,19 @@ class ContentPack {
     required this.prayers,
     required this.mysteries,
     required this.ui,
+    this.version = 0,
   });
 
   factory ContentPack.fromJson(
     String language,
     Map<String, dynamic> prayersJson,
     Map<String, dynamic> mysteriesJson,
-    Map<String, dynamic> uiJson,
-  ) {
+    Map<String, dynamic> uiJson, {
+    int version = 0,
+  }) {
     return ContentPack(
       language: language,
+      version: version,
       prayers: {
         for (final id in PrayerId.values)
           if (prayersJson[id.name] != null)
@@ -129,21 +136,49 @@ class ContentPack {
     );
   }
 
-  static Future<ContentPack> load(String language) async {
-    Future<Map<String, dynamic>> read(String name) async {
-      final text = await rootBundle.loadString('assets/content/$language/$name.json');
-      return jsonDecode(text) as Map<String, dynamic>;
+  /// Builds a pack from the three files' text, or returns null if any file is
+  /// broken or anything the app needs is missing. Used for downloaded updates,
+  /// so a bad edit online can never break the app.
+  static ContentPack? tryParse(
+    String language,
+    String prayersText,
+    String mysteriesText,
+    String uiText, {
+    int version = 0,
+  }) {
+    try {
+      final pack = ContentPack.fromJson(
+        language,
+        jsonDecode(prayersText) as Map<String, dynamic>,
+        jsonDecode(mysteriesText) as Map<String, dynamic>,
+        jsonDecode(uiText) as Map<String, dynamic>,
+        version: version,
+      );
+      return contentProblems(pack).isEmpty ? pack : null;
+    } catch (_) {
+      return null;
     }
+  }
 
+  /// The content that shipped inside the app.
+  static Future<ContentPack> load(String language) async {
+    Future<Map<String, dynamic>> read(String path) async =>
+        jsonDecode(await rootBundle.loadString(path)) as Map<String, dynamic>;
+
+    final manifest = await read('assets/content/manifest.json');
     return ContentPack.fromJson(
       language,
-      await read('prayers'),
-      await read('mysteries'),
-      await read('ui'),
+      await read('assets/content/$language/prayers.json'),
+      await read('assets/content/$language/mysteries.json'),
+      await read('assets/content/$language/ui.json'),
+      version: (manifest['version'] as num?)?.toInt() ?? 0,
     );
   }
 
   final String language;
+
+  /// The content version from manifest.json. Higher is newer.
+  final int version;
   final Map<PrayerId, Prayer> prayers;
   final Map<MysterySetId, MysterySetContent> mysteries;
   final Ui ui;
@@ -151,4 +186,31 @@ class ContentPack {
   Prayer prayer(PrayerId id) => prayers[id]!;
 
   MysterySetContent mysterySet(MysterySetId id) => mysteries[id]!;
+}
+
+/// What is missing or empty in [pack]. Empty means the app can use it.
+List<String> contentProblems(ContentPack pack) {
+  final problems = <String>[];
+  for (final id in PrayerId.values) {
+    final prayer = pack.prayers[id];
+    if (prayer == null || prayer.title.isEmpty || prayer.text.isEmpty) {
+      problems.add('prayer ${id.name}');
+    }
+  }
+  for (final id in MysterySetId.values) {
+    final set = pack.mysteries[id];
+    if (set == null || set.title.isEmpty || set.mysteries.length != 5) {
+      problems.add('mysteries ${id.name}');
+      continue;
+    }
+    for (final m in set.mysteries) {
+      if ([m.title, m.fruit, m.scriptureRef, m.scriptureText, m.reflection].any((s) => s.isEmpty)) {
+        problems.add('mystery ${m.title}');
+      }
+    }
+  }
+  for (final key in Ui.requiredKeys) {
+    if (!pack.ui.raw.containsKey(key)) problems.add('ui $key');
+  }
+  return problems;
 }

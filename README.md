@@ -72,6 +72,23 @@ The app ships in English (`en`) and Filipino (`fil`). On first launch it follows
 - Reflections: written for this app in both languages. **Draft: needs review by a priest or catechist before launch.**
 - Filipino UI copy: **first draft, needs review by a native speaker.**
 
+## Updating prayers and text without an app update
+
+The app checks this repo for newer content every time it opens, downloads it in the background, keeps it on the phone for offline use, and switches to it right away.
+
+To publish a change:
+
+1. On GitHub, edit the file you want under `assets/content/` on the `flutter` branch (for example `fil/prayers.json`).
+2. In `assets/content/manifest.json`, raise `"version"` by 1.
+3. Commit. Phones pick it up the next time the app opens (GitHub can take up to about 5 minutes to serve the new files).
+
+Safety rules built into the app:
+
+- A file that doesn't parse, or is missing a prayer, a mystery or a UI key, is ignored and the phone keeps what it has. The tests run the same checks, so run `flutter test` after big edits.
+- `"schema"` is for changes that need new app code. Leave it at 1 unless the app is updated to read a new format; phones with an older app ignore content with a higher schema.
+- When a new app release ships newer content than the phone downloaded, the built-in content wins.
+- This works while the repo is public. If it becomes private, move `assets/content/` somewhere public and change `contentBaseUrl` in `lib/data/content_updates.dart`.
+
 ## Adding a language
 
 Copy `assets/content/en/` to a new folder, translate the three files, add the folder under `assets:` in `pubspec.yaml`, and add the code and name to `supportedLanguages` in `lib/content/content.dart`. The tests check that every prayer, mystery and UI key is present.
