@@ -146,15 +146,17 @@ class SurfaceCard extends StatelessWidget {
   /// Defaults to the surface color.
   final Color? color;
 
+  // A Material (not a plain colored box), so switches, list tiles and tap
+  // ripples inside the card draw correctly.
   @override
-  Widget build(BuildContext context) => Container(
-        padding: padding,
-        decoration: BoxDecoration(
-          color: color ?? AppColors.surface,
+  Widget build(BuildContext context) => Material(
+        color: color ?? AppColors.surface,
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radius),
-          border: Border.all(color: borderColor ?? AppColors.border, width: borderWidth),
+          side: BorderSide(color: borderColor ?? AppColors.border, width: borderWidth),
         ),
-        child: child,
+        clipBehavior: Clip.antiAlias,
+        child: Padding(padding: padding, child: child),
       );
 }
 
